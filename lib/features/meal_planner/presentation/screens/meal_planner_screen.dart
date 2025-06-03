@@ -16,6 +16,14 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
   final TextEditingController _budgetController = TextEditingController(text: '200.0');
   List<FoodRecommendation> _filteredMeals = [];
   final List<FoodRecommendation> _selectedMeals = [];
+  String _selectedAgeGroup = 'Adult';
+  final Map<String, String> _ageTips = {
+    'Children': 'Calcium and iron are important for growing kids.',
+    'Teen': 'High protein and iron support rapid growth in teens.',
+    'Adult': 'Balanced diet with fiber and protein is key for adults.',
+    'Senior': 'Focus on calcium, vitamin D, and easy-to-digest foods.',
+  };
+  final List<String> _ageGroups = ['Children', 'Teen', 'Adult', 'Senior'];
 
   @override
   void initState() {
@@ -33,8 +41,11 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
   void _filterMeals() {
     final allMeals = MockRecommendations.getRecommendations();
     setState(() {
-      _filteredMeals = allMeals.where((meal) => meal.price <= _budget).toList();
-      // Remove any selected meals that are now out of budget
+      _filteredMeals = allMeals.where((meal) => 
+        meal.price <= _budget && 
+        (meal.ageGroup == _selectedAgeGroup || meal.ageGroup == 'All Ages')
+      ).toList();
+      // Remove any selected meals that are now out of budget or not age appropriate
       _selectedMeals.removeWhere((meal) => !_filteredMeals.contains(meal));
     });
   }
@@ -44,16 +55,6 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
   int get _selectedTotalProtein => _selectedMeals.fold(0, (sum, meal) => sum + (meal.nutritionalInfo['protein'] as int));
   int get _selectedTotalCarbs => _selectedMeals.fold(0, (sum, meal) => sum + (meal.nutritionalInfo['carbs'] as int));
   int get _selectedTotalFats => _selectedMeals.fold(0, (sum, meal) => sum + (meal.nutritionalInfo['fats'] as int));
-
-  FoodRecommendation? get _bestValueMeal {
-    if (_filteredMeals.isEmpty) return null;
-    // Best value: highest protein per ₹
-    return _filteredMeals.reduce((a, b) {
-      final aValue = (a.nutritionalInfo['protein'] as int) / a.price;
-      final bValue = (b.nutritionalInfo['protein'] as int) / b.price;
-      return aValue > bValue ? a : b;
-    });
-  }
 
   void _resetSelection() {
     setState(() {
@@ -149,30 +150,6 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
                   ),
                 ),
               ),
-            if (_bestValueMeal != null)
-              Card(
-                color: Colors.green[50],
-                child: ListTile(
-                  leading: const Icon(Icons.star, color: Colors.green),
-                  title: const Text('Best Value Suggestion', style: TextStyle(color: Colors.black)),
-                  subtitle: Text(
-                    '${_bestValueMeal!.name} (Protein/₹: ${( (_bestValueMeal!.nutritionalInfo['protein'] as int) / _bestValueMeal!.price ).toStringAsFixed(2)})',
-                    style: const TextStyle(color: Colors.black),
-                  ),
-                  trailing: ElevatedButton(
-                    onPressed: () {
-                      if (!_selectedMeals.contains(_bestValueMeal)) {
-                        setState(() {
-                          if (_selectedTotalPrice + _bestValueMeal!.price <= _budget) {
-                            _selectedMeals.add(_bestValueMeal!);
-                          }
-                        });
-                      }
-                    },
-                    child: const Text('Add'),
-                  ),
-                ),
-              ),
             const SizedBox(height: 8),
             Expanded(
               child: _filteredMeals.isEmpty
@@ -229,6 +206,28 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
                   textStyle: const TextStyle(fontSize: 16),
                 ),
               ),
+            ),
+            const SizedBox(height: 8),
+            // Age group selector
+            Row(
+              children: [
+                const Text('Age Group: ', style: TextStyle(fontSize: 16)),
+                DropdownButton<String>(
+                  value: _selectedAgeGroup,
+                  items: _ageGroups.map((age) => DropdownMenuItem(
+                    value: age,
+                    child: Text(age),
+                  )).toList(),
+                  onChanged: (value) {
+                    if (value != null) {
+                      setState(() {
+                        _selectedAgeGroup = value;
+                      });
+                      _filterMeals();
+                    }
+                  },
+                ),
+              ],
             ),
           ],
         ),
