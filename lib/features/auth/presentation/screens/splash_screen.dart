@@ -5,6 +5,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../core/utils/app_config.dart';
 import '../../../../core/utils/constants.dart';
+import '../../../../core/widgets/location_permission_dialog.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -60,20 +61,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     await Future.delayed(const Duration(seconds: 1));
     String locationStatus = await AppConfig.initializeLocationServices();
     if (mounted && locationStatus == 'disabled') {
-      await showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (context) => AlertDialog(
-          title: const Text('Location Services Disabled'),
-          content: const Text('Please enable location services in your device settings to use all features of EcoDine.'),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(context).pop(),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
-      );
+      await LocationPermissionDialog.show(context, isLocationServiceDisabled: true);
     }
     // Continue to next screen
     _navigateToNextScreen();
