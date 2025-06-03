@@ -27,7 +27,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
               itemCount: orders.length,
               itemBuilder: (context, index) {
                 final order = orders[index];
-                final total = order.fold<double>(0, (sum, meal) => sum + meal.price);
+                final subtotal = order.fold<double>(0, (sum, meal) => sum + meal.price);
+                final platformCharges = subtotal * 0.05;
+                final total = subtotal + platformCharges;
                 return Card(
                   margin: const EdgeInsets.all(12),
                   child: Padding(
@@ -39,6 +41,8 @@ class _OrdersScreenState extends State<OrdersScreen> {
                         const SizedBox(height: 8),
                         ...order.map((meal) => Text(meal.name)).toList(),
                         const SizedBox(height: 8),
+                        Text('Subtotal: ₹${subtotal.toStringAsFixed(0)}', style: const TextStyle(fontSize: 16)),
+                        Text('Platform Charges (5%): ₹${platformCharges.toStringAsFixed(0)}', style: const TextStyle(fontSize: 16, color: Colors.orange)),
                         Text('Total: ₹${total.toStringAsFixed(0)}', style: const TextStyle(fontWeight: FontWeight.bold)),
                       ],
                     ),

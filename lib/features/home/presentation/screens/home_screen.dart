@@ -10,6 +10,7 @@ import 'package:ecodine/features/profile/presentation/screens/profile_screen.dar
 import '../../../recommendations/data/mock_recommendations.dart';
 import '../../../recommendations/domain/models/recommendation_model.dart';
 import '../../../recommendations/presentation/widgets/recommendation_card.dart';
+import '../../data/mock_offers.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -130,6 +131,8 @@ class _HomeScreenState extends State<HomeScreen> {
       'evCharging': false,
     },
   ];
+  
+  String userType = 'regular'; // For prototype, can be 'student', 'new', or 'regular'
   
   @override
   void dispose() {
@@ -252,6 +255,8 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Offer Banner
+              _buildOfferBanner(),
               // User welcome section
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -798,6 +803,59 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
+          ],
+        ),
+      ),
+    );
+  }
+  
+  Widget _buildOfferBanner() {
+    final offer = MockOffers.getOffer(userType: userType);
+    return GestureDetector(
+      onTap: () {
+        showDialog(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Offer Details'),
+            content: Text(offer),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text('Close'),
+              ),
+            ],
+          ),
+        );
+      },
+      child: Container(
+        width: double.infinity,
+        margin: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+        padding: EdgeInsets.symmetric(vertical: 16.h, horizontal: 20.w),
+        decoration: BoxDecoration(
+          color: Colors.orange[100],
+          borderRadius: BorderRadius.circular(12.r),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.orange.withOpacity(0.1),
+              blurRadius: 8,
+              offset: const Offset(0, 2),
+            ),
+          ],
+        ),
+        child: Row(
+          children: [
+            Icon(Icons.local_offer, color: Colors.orange[800]),
+            SizedBox(width: 12.w),
+            Expanded(
+              child: Text(
+                offer,
+                style: TextStyle(
+                  color: Colors.orange[900],
+                  fontWeight: FontWeight.bold,
+                  fontSize: 16.sp,
+                ),
+              ),
+            ),
           ],
         ),
       ),

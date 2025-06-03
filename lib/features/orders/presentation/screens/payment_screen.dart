@@ -10,7 +10,9 @@ class PaymentScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final total = selectedMeals.fold<double>(0, (sum, meal) => sum + meal.price);
+    final subtotal = selectedMeals.fold<double>(0, (sum, meal) => sum + meal.price);
+    final platformCharges = subtotal * 0.05;
+    final total = subtotal + platformCharges;
     return Scaffold(
       appBar: AppBar(title: const Text('Payment')),
       body: Padding(
@@ -33,6 +35,8 @@ class PaymentScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
+            Text('Subtotal: ₹${subtotal.toStringAsFixed(0)}', style: const TextStyle(fontSize: 16)),
+            Text('Platform Charges (5%): ₹${platformCharges.toStringAsFixed(0)}', style: const TextStyle(fontSize: 16, color: Colors.orange)),
             Text('Total: ₹${total.toStringAsFixed(0)}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
             const SizedBox(height: 24),
             SizedBox(
