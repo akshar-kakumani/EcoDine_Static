@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../data/mock_recommendations.dart';
 import '../../domain/models/recommendation_model.dart';
 import '../widgets/recommendation_card.dart';
+import '../../../profile/presentation/screens/profile_screen.dart';
 
 class RecommendationsScreen extends StatefulWidget {
   const RecommendationsScreen({Key? key}) : super(key: key);
@@ -21,20 +22,25 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
   }
 
   void _loadRecommendations() {
+    final prefs = ProfileScreen.selectedPreferences;
+    List<FoodRecommendation> recs;
+    switch (_selectedFilter) {
+      case 'Budget Friendly':
+        recs = MockRecommendations.getBudgetFriendlyRecommendations();
+        break;
+      case 'Sustainable':
+        recs = MockRecommendations.getSustainableRecommendations();
+        break;
+      case 'Adult':
+        recs = MockRecommendations.getRecommendationsByAge('Adult');
+        break;
+      default:
+        recs = MockRecommendations.getRecommendations();
+    }
     setState(() {
-      switch (_selectedFilter) {
-        case 'Budget Friendly':
-          _recommendations = MockRecommendations.getBudgetFriendlyRecommendations();
-          break;
-        case 'Sustainable':
-          _recommendations = MockRecommendations.getSustainableRecommendations();
-          break;
-        case 'Adult':
-          _recommendations = MockRecommendations.getRecommendationsByAge('Adult');
-          break;
-        default:
-          _recommendations = MockRecommendations.getRecommendations();
-      }
+      _recommendations = prefs.isEmpty
+        ? recs
+        : recs.where((meal) => meal.dietaryTags.any((tag) => prefs.contains(tag))).toList();
     });
   }
 

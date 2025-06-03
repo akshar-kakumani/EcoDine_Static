@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:ecodine/core/utils/constants.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({super.key});
+  const ProfileScreen({Key? key}) : super(key: key);
+
+  static List<String> _selectedPreferences = [];
+  
+  static List<String> get selectedPreferences => _selectedPreferences;
+  
+  static void updatePreferences(List<String> preferences) {
+    _selectedPreferences = preferences;
+  }
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();
@@ -32,6 +41,30 @@ class _ProfileScreenState extends State<ProfileScreen> {
             _buildProfileHeader(),
             SizedBox(height: 24.h),
             _buildProfileDetails(),
+            const SizedBox(height: 24),
+            const Text('Dietary Preferences', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              children: AppConstants.dietaryPreferences.map((preference) {
+                final selected = ProfileScreen._selectedPreferences.contains(preference);
+                return FilterChip(
+                  label: Text(preference),
+                  selected: selected,
+                  onSelected: (isSelected) {
+                    setState(() {
+                      if (isSelected) {
+                        ProfileScreen._selectedPreferences.add(preference);
+                      } else {
+                        ProfileScreen._selectedPreferences.remove(preference);
+                      }
+                    });
+                  },
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 24),
+            Text('Selected: ${ProfileScreen._selectedPreferences.join(", ")}', style: const TextStyle(color: Colors.grey)),
           ],
         ),
       ),

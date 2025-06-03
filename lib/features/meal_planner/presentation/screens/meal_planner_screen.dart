@@ -3,6 +3,7 @@ import '../../../recommendations/data/mock_recommendations.dart';
 import '../../../recommendations/domain/models/recommendation_model.dart';
 import '../../../recommendations/presentation/widgets/recommendation_card.dart';
 import 'package:go_router/go_router.dart';
+import '../../../profile/presentation/screens/profile_screen.dart';
 
 class MealPlannerScreen extends StatefulWidget {
   const MealPlannerScreen({Key? key}) : super(key: key);
@@ -40,12 +41,13 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
 
   void _filterMeals() {
     final allMeals = MockRecommendations.getRecommendations();
+    final prefs = ProfileScreen.selectedPreferences;
     setState(() {
       _filteredMeals = allMeals.where((meal) => 
         meal.price <= _budget && 
-        (meal.ageGroup == _selectedAgeGroup || meal.ageGroup == 'All Ages')
+        (meal.ageGroup == _selectedAgeGroup || meal.ageGroup == 'All Ages') &&
+        (prefs.isEmpty || meal.dietaryTags.any((tag) => prefs.contains(tag)))
       ).toList();
-      // Remove any selected meals that are now out of budget or not age appropriate
       _selectedMeals.removeWhere((meal) => !_filteredMeals.contains(meal));
     });
   }
