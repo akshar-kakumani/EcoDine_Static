@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:ecodine/core/utils/constants.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({Key? key}) : super(key: key);
@@ -9,8 +10,14 @@ class ProfileScreen extends StatefulWidget {
   
   static List<String> get selectedPreferences => _selectedPreferences;
   
-  static void updatePreferences(List<String> preferences) {
-    _selectedPreferences = preferences;
+  static Future<void> loadPreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    _selectedPreferences = prefs.getStringList('dietary_preferences') ?? [];
+  }
+  
+  static Future<void> savePreferences() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList('dietary_preferences', _selectedPreferences);
   }
 
   @override
@@ -18,6 +25,28 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _loadPreferences();
+  }
+
+  Future<void> _loadPreferences() async {
+    await ProfileScreen.loadPreferences();
+    setState(() {});
+  }
+
+  Future<void> _updatePreferences(String preference, bool isSelected) async {
+    setState(() {
+      if (isSelected) {
+        ProfileScreen._selectedPreferences.add(preference);
+      } else {
+        ProfileScreen._selectedPreferences.remove(preference);
+      }
+    });
+    await ProfileScreen.savePreferences();
+  }
+
   // Mock data for user profile
   final Map<String, dynamic> _userProfile = {
     'name': 'John Doe',
@@ -51,15 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 return FilterChip(
                   label: Text(preference),
                   selected: selected,
-                  onSelected: (isSelected) {
-                    setState(() {
-                      if (isSelected) {
-                        ProfileScreen._selectedPreferences.add(preference);
-                      } else {
-                        ProfileScreen._selectedPreferences.remove(preference);
-                      }
-                    });
-                  },
+                  onSelected: (isSelected) => _updatePreferences(preference, isSelected),
                 );
               }).toList(),
             ),

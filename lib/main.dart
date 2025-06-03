@@ -7,6 +7,7 @@ import 'config/routes.dart';
 import 'core/theme/app_theme.dart';
 import 'core/utils/app_config.dart';
 import 'core/utils/constants.dart';
+import 'package:ecodine/features/profile/presentation/screens/profile_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +17,8 @@ void main() async {
   
   // Initialize app configuration
   await AppConfig.initialize();
+  
+  await ProfileScreen.loadPreferences();
   
   runApp(const EcoDineApp());
 }
