@@ -7,6 +7,9 @@ import '../../../../core/utils/constants.dart';
 import 'package:ecodine/features/menu/presentation/screens/menu_screen.dart';
 import 'package:ecodine/features/orders/presentation/screens/orders_screen.dart';
 import 'package:ecodine/features/profile/presentation/screens/profile_screen.dart';
+import '../../../recommendations/data/mock_recommendations.dart';
+import '../../../recommendations/domain/models/recommendation_model.dart';
+import '../../../recommendations/presentation/widgets/recommendation_card.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

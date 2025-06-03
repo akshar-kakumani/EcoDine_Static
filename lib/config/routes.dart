@@ -7,6 +7,11 @@ import '../features/auth/presentation/screens/login_screen.dart';
 import '../features/auth/presentation/screens/splash_screen.dart';
 import '../features/home/presentation/screens/home_screen.dart';
 import '../features/profile/presentation/screens/profile_screen.dart';
+import '../features/recommendations/presentation/screens/recommendations_screen.dart';
+import '../features/meal_planner/presentation/screens/meal_planner_screen.dart';
+import '../features/orders/presentation/screens/payment_screen.dart';
+import '../features/orders/presentation/screens/success_screen.dart';
+import 'package:ecodine/features/recommendations/domain/models/recommendation_model.dart';
 
 /// App routing configuration using GoRouter
 class AppRouter {
@@ -47,9 +52,7 @@ class AppRouter {
       ),
       GoRoute(
         path: AppConstants.recommendationsRoute,
-        builder: (context, state) => const Scaffold(
-          body: Center(child: Text('Recommendations Screen')),
-        ),
+        builder: (context, state) => const RecommendationsScreen(),
       ),
       GoRoute(
         path: AppConstants.restaurantDetailRoute,
@@ -155,6 +158,21 @@ class AppRouter {
         builder: (context, state) => const Scaffold(
           body: Center(child: Text('Vendor Offers Screen')),
         ),
+      ),
+      GoRoute(
+        path: AppConstants.mealPlannerRoute,
+        builder: (context, state) => const MealPlannerScreen(),
+      ),
+      GoRoute(
+        path: '/payment',
+        builder: (context, state) {
+          final selectedMeals = state.extra as List<dynamic>? ?? [];
+          return PaymentScreen(selectedMeals: List<FoodRecommendation>.from(selectedMeals));
+        },
+      ),
+      GoRoute(
+        path: '/order-success',
+        builder: (context, state) => const SuccessScreen(),
       ),
     ],
     errorBuilder: (context, state) => Scaffold(

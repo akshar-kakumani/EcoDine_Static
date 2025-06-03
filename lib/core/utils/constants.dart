@@ -46,6 +46,7 @@ class AppConstants {
   static const String vendorMenuRoute = '/vendor/menu';
   static const String vendorOrdersRoute = '/vendor/orders';
   static const String vendorOffersRoute = '/vendor/offers';
+  static const String mealPlannerRoute = '/meal-planner';
   
   // Feature Flags
   static const bool enableAiRecommendations = true;
