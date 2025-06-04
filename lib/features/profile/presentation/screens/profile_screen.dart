@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
 import 'package:ecodine/features/profile/domain/models/user_model.dart';
+import 'dart:convert';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({Key? key}) : super(key: key);
@@ -20,9 +21,7 @@ class ProfileScreen extends StatefulWidget {
     _selectedPreferences = prefs.getStringList('dietary_preferences') ?? [];
     final userJson = prefs.getString('user_data');
     if (userJson != null) {
-      _currentUser = User.fromJson(Map<String, dynamic>.from(
-        Map<String, dynamic>.from(prefs.getString('user_data') as Map)
-      ));
+      _currentUser = User.fromJson(jsonDecode(userJson));
     } else {
       _currentUser = User(
         id: '1',
@@ -36,7 +35,7 @@ class ProfileScreen extends StatefulWidget {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList('dietary_preferences', _selectedPreferences);
     if (_currentUser != null) {
-      await prefs.setString('user_data', _currentUser!.toJson().toString());
+      await prefs.setString('user_data', jsonEncode(_currentUser!.toJson()));
     }
   }
 

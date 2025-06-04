@@ -5,12 +5,14 @@ class RecommendationCard extends StatelessWidget {
   final FoodRecommendation recommendation;
   final VoidCallback? onTap;
   final bool highlight;
+  final double? distanceKm;
 
   const RecommendationCard({
     Key? key,
     required this.recommendation,
     this.onTap,
     this.highlight = false,
+    this.distanceKm,
   }) : super(key: key);
 
   @override
@@ -64,6 +66,22 @@ class RecommendationCard extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
+                          if (distanceKm != null)
+                            Row(
+                              children: [
+                                const Icon(Icons.location_on, size: 16, color: Colors.green),
+                                const SizedBox(width: 4),
+                                Text(
+                                  '${distanceKm!.toStringAsFixed(2)} km',
+                                  style: const TextStyle(
+                                    color: Colors.green,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                                const SizedBox(width: 8),
+                              ],
+                            ),
                           Container(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 8,

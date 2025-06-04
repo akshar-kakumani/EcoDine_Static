@@ -11,6 +11,7 @@ import '../../../recommendations/data/mock_recommendations.dart';
 import '../../../recommendations/domain/models/recommendation_model.dart';
 import '../../../recommendations/presentation/widgets/recommendation_card.dart';
 import '../../data/mock_offers.dart';
+import '../../../map/presentation/screens/map_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -134,6 +135,14 @@ class _HomeScreenState extends State<HomeScreen> {
   
   String userType = 'regular'; // For prototype, can be 'student', 'new', or 'regular'
   
+  final List<Widget> _screens = [
+    SizedBox.shrink(), // Home placeholder, handled by _buildBody()
+    MenuScreen(),
+    OrdersScreen(),
+    MapScreen(),
+    ProfileScreen(),
+  ];
+  
   @override
   void dispose() {
     _searchController.dispose();
@@ -178,7 +187,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ) : null,
       ),
-      body: _buildBody(),
+      body: _currentIndex == 0 ? _buildBody() : _screens[_currentIndex],
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
         onDestinationSelected: (index) {
@@ -203,6 +212,11 @@ class _HomeScreenState extends State<HomeScreen> {
             label: 'Orders',
           ),
           NavigationDestination(
+            icon: Icon(Icons.map),
+            selectedIcon: Icon(Icons.map),
+            label: 'Map',
+          ),
+          NavigationDestination(
             icon: Icon(Icons.account_circle_outlined),
             selectedIcon: Icon(Icons.account_circle),
             label: 'Profile',
@@ -219,6 +233,8 @@ class _HomeScreenState extends State<HomeScreen> {
       case 2:
         return 'Orders';
       case 3:
+        return 'Map';
+      case 4:
         return 'Profile';
       default:
         return 'Home';
@@ -226,21 +242,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
   
   Widget _buildBody() {
-    switch (_currentIndex) {
-      case 0:
-        return _buildHomeContent();
-      case 1:
-        return _buildMenuContent();
-      case 2:
-        return _buildOrdersContent();
-      case 3:
-        return _buildProfileContent();
-      default:
-        return _buildHomeContent();
-    }
-  }
-  
-  Widget _buildHomeContent() {
     final theme = Theme.of(context);
     
     return RefreshIndicator(
@@ -360,40 +361,6 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               SizedBox(height: 24.h),
               
-              // Parking & Facilities
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16.w),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      'Parking & Facilities',
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    TextButton(
-                      onPressed: () => context.push(AppConstants.parkingRoute),
-                      child: const Text('View Map'),
-                    ),
-                  ],
-                ),
-              ),
-              SizedBox(height: 8.h),
-              SizedBox(
-                height: 100.h,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.symmetric(horizontal: 16.w),
-                  itemCount: _parkingInfo.length,
-                  itemBuilder: (context, index) {
-                    final parking = _parkingInfo[index];
-                    return _buildParkingCard(parking);
-                  },
-                ),
-              ),
-              SizedBox(height: 24.h),
-              
               // Nearby restaurants
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -420,18 +387,6 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
     );
-  }
-  
-  Widget _buildMenuContent() {
-    return const MenuScreen();
-  }
-  
-  Widget _buildOrdersContent() {
-    return const OrdersScreen();
-  }
-  
-  Widget _buildProfileContent() {
-    return const ProfileScreen();
   }
   
   Widget _buildFilterChip({required String label, bool isSelected = false}) {
@@ -712,97 +667,6 @@ class _HomeScreenState extends State<HomeScreen> {
               metric['value'],
               style: theme.textTheme.bodySmall,
             ),
-          ],
-        ),
-      ),
-    );
-  }
-  
-  Widget _buildParkingCard(Map<String, dynamic> parking) {
-    final theme = Theme.of(context);
-    
-    return Container(
-      width: 200.w,
-      margin: EdgeInsets.only(right: 12.w),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(12.r),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
-          ),
-        ],
-      ),
-      child: Padding(
-        padding: EdgeInsets.all(12.r),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Row(
-              children: [
-                Icon(
-                  Icons.local_parking,
-                  color: theme.colorScheme.primary,
-                  size: 20.w,
-                ),
-                SizedBox(width: 8.w),
-                Expanded(
-                  child: Text(
-                    parking['name'],
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 8.h),
-            Row(
-              children: [
-                Icon(
-                  Icons.location_on,
-                  size: 16.w,
-                  color: theme.colorScheme.secondary,
-                ),
-                SizedBox(width: 4.w),
-                Text(
-                  parking['distance'],
-                  style: theme.textTheme.bodySmall,
-                ),
-                SizedBox(width: 12.w),
-                Icon(
-                  Icons.local_parking,
-                  size: 16.w,
-                  color: Colors.blue,
-                ),
-                SizedBox(width: 4.w),
-                Text(
-                  '${parking['availableSpots']} spots',
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
-            ),
-            SizedBox(height: 4.h),
-            if (parking['evCharging'])
-              Row(
-                children: [
-                  Icon(
-                    Icons.ev_station,
-                    size: 16.w,
-                    color: Colors.green,
-                  ),
-                  SizedBox(width: 4.w),
-                  Text(
-                    'EV Charging Available',
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ],
-              ),
           ],
         ),
       ),

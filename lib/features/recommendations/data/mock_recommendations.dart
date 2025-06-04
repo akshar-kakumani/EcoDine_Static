@@ -23,6 +23,8 @@ class MockRecommendations {
         ageGroup: 'Adult',
         carbonFootprint: 2.5,
         isBudgetFriendly: false,
+        latitude: 12.9716,
+        longitude: 77.5946,
       ),
       FoodRecommendation(
         id: '2',
@@ -44,6 +46,8 @@ class MockRecommendations {
         ageGroup: 'All Ages',
         carbonFootprint: 1.2,
         isBudgetFriendly: true,
+        latitude: 12.9721,
+        longitude: 77.5950,
       ),
       FoodRecommendation(
         id: '3',
@@ -65,6 +69,8 @@ class MockRecommendations {
         ageGroup: 'Adult',
         carbonFootprint: 3.1,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '4',
@@ -86,6 +92,8 @@ class MockRecommendations {
         ageGroup: 'All Ages',
         carbonFootprint: 2.0,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '5',
@@ -107,6 +115,8 @@ class MockRecommendations {
         ageGroup: 'All Ages',
         carbonFootprint: 1.0,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '6',
@@ -128,6 +138,8 @@ class MockRecommendations {
         ageGroup: 'All Ages',
         carbonFootprint: 1.8,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '7',
@@ -149,6 +161,8 @@ class MockRecommendations {
         ageGroup: 'All Ages',
         carbonFootprint: 0.9,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '8',
@@ -170,6 +184,8 @@ class MockRecommendations {
         ageGroup: 'Adult',
         carbonFootprint: 2.7,
         isBudgetFriendly: false,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '9',
@@ -191,6 +207,8 @@ class MockRecommendations {
         ageGroup: 'All Ages',
         carbonFootprint: 1.1,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '10',
@@ -212,6 +230,8 @@ class MockRecommendations {
         ageGroup: 'Adult',
         carbonFootprint: 4.0,
         isBudgetFriendly: false,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '11',
@@ -233,6 +253,8 @@ class MockRecommendations {
         ageGroup: 'Children',
         carbonFootprint: 0.8,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '12',
@@ -254,6 +276,8 @@ class MockRecommendations {
         ageGroup: 'Teen',
         carbonFootprint: 1.5,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '13',
@@ -275,6 +299,8 @@ class MockRecommendations {
         ageGroup: 'Senior',
         carbonFootprint: 0.9,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '14',
@@ -296,6 +322,8 @@ class MockRecommendations {
         ageGroup: 'Children',
         carbonFootprint: 1.2,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '15',
@@ -317,6 +345,8 @@ class MockRecommendations {
         ageGroup: 'Teen',
         carbonFootprint: 2.1,
         isBudgetFriendly: false,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '16',
@@ -338,6 +368,8 @@ class MockRecommendations {
         ageGroup: 'Senior',
         carbonFootprint: 0.8,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '17',
@@ -359,6 +391,8 @@ class MockRecommendations {
         ageGroup: 'Children',
         carbonFootprint: 1.0,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '18',
@@ -380,6 +414,8 @@ class MockRecommendations {
         ageGroup: 'Teen',
         carbonFootprint: 1.5,
         isBudgetFriendly: false,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '19',
@@ -401,6 +437,8 @@ class MockRecommendations {
         ageGroup: 'Senior',
         carbonFootprint: 1.1,
         isBudgetFriendly: true,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
       FoodRecommendation(
         id: '20',
@@ -422,6 +460,8 @@ class MockRecommendations {
         ageGroup: 'Children',
         carbonFootprint: 1.2,
         isBudgetFriendly: false,
+        latitude: 12.9700,
+        longitude: 77.5930,
       ),
     ];
   }

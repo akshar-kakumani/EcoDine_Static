@@ -3,6 +3,8 @@ import '../../data/mock_recommendations.dart';
 import '../../domain/models/recommendation_model.dart';
 import '../widgets/recommendation_card.dart';
 import '../../../profile/presentation/screens/profile_screen.dart';
+import '../../../../core/services/location_service.dart';
+import 'package:geolocator/geolocator.dart';
 
 class RecommendationsScreen extends StatefulWidget {
   const RecommendationsScreen({Key? key}) : super(key: key);
@@ -14,11 +16,20 @@ class RecommendationsScreen extends StatefulWidget {
 class _RecommendationsScreenState extends State<RecommendationsScreen> {
   List<FoodRecommendation> _recommendations = [];
   String _selectedFilter = 'All';
+  Position? _userPosition;
+  bool _loading = true;
 
   @override
   void initState() {
     super.initState();
+    _initLocationAndRecommendations();
+  }
+
+  Future<void> _initLocationAndRecommendations() async {
+    setState(() { _loading = true; });
+    _userPosition = await LocationService.getCurrentLocation();
     _loadRecommendations();
+    setState(() { _loading = false; });
   }
 
   void _loadRecommendations() {
@@ -37,10 +48,27 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
       default:
         recs = MockRecommendations.getRecommendations();
     }
+    // Filter by dietary preferences
+    if (prefs.isNotEmpty) {
+      recs = recs.where((meal) => meal.dietaryTags.any((tag) => prefs.contains(tag))).toList();
+    }
+    // Sort by distance if user location is available
+    if (_userPosition != null) {
+      recs = recs.where((rec) {
+        final dist = Geolocator.distanceBetween(
+          _userPosition!.latitude, _userPosition!.longitude, rec.latitude, rec.longitude);
+        return dist <= 3000.0;
+      }).toList();
+      recs.sort((a, b) {
+        final da = Geolocator.distanceBetween(
+          _userPosition!.latitude, _userPosition!.longitude, a.latitude, a.longitude);
+        final db = Geolocator.distanceBetween(
+          _userPosition!.latitude, _userPosition!.longitude, b.latitude, b.longitude);
+        return da.compareTo(db);
+      });
+    }
     setState(() {
-      _recommendations = prefs.isEmpty
-        ? recs
-        : recs.where((meal) => meal.dietaryTags.any((tag) => prefs.contains(tag))).toList();
+      _recommendations = recs;
     });
   }
 
@@ -56,37 +84,47 @@ class _RecommendationsScreenState extends State<RecommendationsScreen> {
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(16),
-            child: const Text(
-              'Personalized recommendations based on your preferences and dietary needs',
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey,
-              ),
-              textAlign: TextAlign.center,
-            ),
-          ),
-          Expanded(
-            child: ListView.builder(
-              padding: const EdgeInsets.all(16),
-              itemCount: _recommendations.length,
-              itemBuilder: (context, index) {
-                final recommendation = _recommendations[index];
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: RecommendationCard(
-                    recommendation: recommendation,
-                    onTap: () => _showRecommendationDetails(recommendation),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : Column(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(16),
+                  child: const Text(
+                    'Personalized recommendations based on your preferences and dietary needs',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Colors.grey,
+                    ),
+                    textAlign: TextAlign.center,
                   ),
-                );
-              },
+                ),
+                Expanded(
+                  child: ListView.builder(
+                    padding: const EdgeInsets.all(16),
+                    itemCount: _recommendations.length,
+                    itemBuilder: (context, index) {
+                      final recommendation = _recommendations[index];
+                      double? distanceKm;
+                      if (_userPosition != null) {
+                        distanceKm = Geolocator.distanceBetween(
+                          _userPosition!.latitude, _userPosition!.longitude,
+                          recommendation.latitude, recommendation.longitude
+                        ) / 1000.0;
+                      }
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: RecommendationCard(
+                          recommendation: recommendation,
+                          onTap: () => _showRecommendationDetails(recommendation),
+                          distanceKm: distanceKm,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
-      ),
     );
   }
 

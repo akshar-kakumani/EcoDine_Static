@@ -13,6 +13,7 @@ import 'package:ecodine/features/meal_planner/presentation/screens/meal_planner_
 import 'package:ecodine/features/recommendations/presentation/screens/recommendations_screen.dart';
 import 'package:ecodine/core/services/location_service.dart';
 import 'package:ecodine/core/widgets/location_permission_dialog.dart';
+import 'features/map/presentation/screens/map_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -59,6 +60,13 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
+  int _selectedIndex = 0;
+  final List<Widget> _screens = [
+    RecommendationsScreen(),
+    ProfileScreen(),
+    MapScreen(),
+  ];
+
   @override
   void initState() {
     super.initState();
@@ -88,35 +96,28 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('EcoDine'),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            ElevatedButton(
-              onPressed: () {
-                context.push('/profile');
-              },
-              child: const Text('Profile'),
-            ),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () {
-                context.push('/meal-planner');
-              },
-              child: const Text('Meal Planner'),
-            ),
-            const SizedBox(height: 16),
-            ElevatedButton(
-              onPressed: () {
-                context.push('/recommendations');
-              },
-              child: const Text('Recommendations'),
-            ),
-          ],
-        ),
+      body: _screens[_selectedIndex],
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _selectedIndex,
+        onTap: (index) {
+          setState(() {
+            _selectedIndex = index;
+          });
+        },
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.restaurant_menu),
+            label: 'Recommendations',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.map),
+            label: 'Map',
+          ),
+        ],
       ),
     );
   }

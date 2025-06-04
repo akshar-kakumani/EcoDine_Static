@@ -13,6 +13,8 @@ class FoodRecommendation {
   final String ageGroup;
   final double carbonFootprint;
   final bool isBudgetFriendly;
+  final double latitude;
+  final double longitude;
 
   FoodRecommendation({
     required this.id,
@@ -29,6 +31,8 @@ class FoodRecommendation {
     required this.ageGroup,
     required this.carbonFootprint,
     required this.isBudgetFriendly,
+    required this.latitude,
+    required this.longitude,
   });
 
   factory FoodRecommendation.fromJson(Map<String, dynamic> json) {
@@ -47,6 +51,8 @@ class FoodRecommendation {
       ageGroup: json['ageGroup'] as String,
       carbonFootprint: (json['carbonFootprint'] as num).toDouble(),
       isBudgetFriendly: json['isBudgetFriendly'] as bool,
+      latitude: (json['latitude'] as num).toDouble(),
+      longitude: (json['longitude'] as num).toDouble(),
     );
   }
 
@@ -66,6 +72,8 @@ class FoodRecommendation {
       'ageGroup': ageGroup,
       'carbonFootprint': carbonFootprint,
       'isBudgetFriendly': isBudgetFriendly,
+      'latitude': latitude,
+      'longitude': longitude,
     };
   }
 } 
