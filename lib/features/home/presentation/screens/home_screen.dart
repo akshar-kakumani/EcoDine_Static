@@ -278,7 +278,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               SizedBox(height: 24.h),
-              
+
               // Quick filters
               SizedBox(
                 height: 40.h,
@@ -301,7 +301,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               SizedBox(height: 24.h),
-              
+
               // Featured recommendations
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -335,7 +335,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
               SizedBox(height: 24.h),
-              
+
               // Sustainability metrics
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -380,6 +380,111 @@ class _HomeScreenState extends State<HomeScreen> {
                 itemBuilder: (context, index) {
                   final restaurant = _nearbyRestaurants[index];
                   return _buildRestaurantItem(restaurant);
+                },
+              ),
+              SizedBox(height: 24.h),
+
+              // Smart Parking & Facilities Block
+              Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                child: Text(
+                  'Smart Parking & Facilities',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              SizedBox(height: 16.h),
+              ListView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                itemCount: _nearbyRestaurants.length,
+                itemBuilder: (context, index) {
+                  final restaurant = _nearbyRestaurants[index];
+                  String facility = '';
+                  IconData icon = Icons.local_parking;
+                  Color iconColor = Colors.orange;
+                  if (restaurant['name'] == 'EcoFriendly Cafe') {
+                    facility = 'EV Parking Available';
+                    icon = Icons.ev_station;
+                    iconColor = Colors.green;
+                  } else if (restaurant['name'] == 'Fresh Roots') {
+                    facility = 'Refresh Rooms Available';
+                    icon = Icons.wc;
+                    iconColor = Colors.blue;
+                  } else {
+                    facility = 'Standard Parking Available';
+                    icon = Icons.local_parking;
+                    iconColor = Colors.orange;
+                  }
+                  return Container(
+                    margin: EdgeInsets.only(bottom: 16.h),
+                    padding: EdgeInsets.all(16.w),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.surface,
+                      borderRadius: BorderRadius.circular(10.r),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.1),
+                          blurRadius: 4,
+                          offset: const Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: 40.w,
+                          height: 40.w,
+                          decoration: BoxDecoration(
+                            color: iconColor.withOpacity(0.15),
+                            borderRadius: BorderRadius.circular(8.r),
+                          ),
+                          child: Icon(
+                            icon,
+                            color: iconColor,
+                            size: 28.w,
+                          ),
+                        ),
+                        SizedBox(width: 12.w),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                restaurant['name'],
+                                style: TextStyle(
+                                  fontSize: 16.sp,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              SizedBox(height: 6.h),
+                              Text(
+                                restaurant['distance'],
+                                style: TextStyle(
+                                  fontSize: 13.sp,
+                                  color: Colors.grey[400],
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                              SizedBox(height: 4.h),
+                              Text(
+                                facility,
+                                style: TextStyle(
+                                  fontSize: 13.sp,
+                                  color: iconColor,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
                 },
               ),
             ],
