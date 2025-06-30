@@ -86,7 +86,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return;
     }
 
-    // Then check permission status
+    // Then check permission status of app
     final hasPermission = await LocationService.checkLocationPermission();
     if (!hasPermission && mounted) {
       await LocationPermissionDialog.show(context);
